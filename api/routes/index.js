@@ -3,12 +3,14 @@ const bodyParser = require('body-parser')
 const produto = require('./produtoRoute')
 const usuario = require('./usuariosRoute')
 const auth = require('./authRoute')
+const autenticado = require('../middleware/autenticado')
 
 module.exports = app => {
   app.use(
     bodyParser.json(),
     auth,
-    produto,
-    usuario
+    usuario,
+    autenticado,
+    produto
   )
 }
