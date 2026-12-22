@@ -10,7 +10,23 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      // N:N roles <-> usuarios, pela tabela intermediária usuarios_roles
+      // (lado inverso da associação definida em usuarios)
+      roles.belongsToMany(models.usuarios, {
+        through: models.usuarios_roles,
+        as: 'usuarios',
+        foreignKey: 'role_id',
+        otherKey: 'usuario_id'
+      });
+
+      // N:N roles <-> permissoes, pela tabela intermediária roles_permissoes
+      // Uso: role.getPermissoes(), include: 'permissoes'
+      roles.belongsToMany(models.permissoes, {
+        through: models.roles_permissoes,
+        as: 'permissoes',
+        foreignKey: 'role_id',
+        otherKey: 'permissao_id'
+      });
     }
   }
   roles.init({
