@@ -5,6 +5,7 @@ const usuario = require('./usuariosRoute')
 const auth = require('./authRoute')
 const role = require('./rolesRoute')
 const permissao = require('./permissoesRoute')
+const seguranca = require('./seguranca')
 const autenticado = require('../middleware/autenticado')
 
 module.exports = app => {
@@ -15,6 +16,7 @@ module.exports = app => {
     autenticado,
     produto,
     role,
-    permissao
+    permissao,
+    seguranca
   )
 }

@@ -20,10 +20,10 @@ module.exports = (sequelize, DataTypes) => {
       });
 
       // N:N roles <-> permissoes, pela tabela intermediária roles_permissoes
-      // Uso: role.getPermissoes(), include: 'permissoes'
+      // Uso: role.getRoles_das_permissoes(), include: 'roles_das_permissoes'
       roles.belongsToMany(models.permissoes, {
         through: models.roles_permissoes,
-        as: 'permissoes',
+        as: 'roles_das_permissoes',
         foreignKey: 'role_id',
         otherKey: 'permissao_id'
       });

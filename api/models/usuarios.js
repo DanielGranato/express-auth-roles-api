@@ -11,20 +11,20 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // N:N usuarios <-> roles, pela tabela intermediária usuarios_roles
-      // Uso: usuario.getRoles(), usuario.addRole(role), include: 'roles'
+      // Uso: usuario.getUsuario_roles(), include: 'usuario_roles'
       usuarios.belongsToMany(models.roles, {
         through: models.usuarios_roles,
-        as: 'roles',
+        as: 'usuario_roles',
         foreignKey: 'usuario_id',
         otherKey: 'role_id'
       });
 
       // N:N usuarios <-> permissoes (permissões atribuídas diretamente ao usuário),
       // pela tabela intermediária usuarios_permissoes
-      // Uso: usuario.getPermissoes(), include: 'permissoes'
+      // Uso: usuario.getUsuario_permissoes(), include: 'usuario_permissoes'
       usuarios.belongsToMany(models.permissoes, {
         through: models.usuarios_permissoes,
-        as: 'permissoes',
+        as: 'usuario_permissoes',
         foreignKey: 'usuario_id',
         otherKey: 'permissao_id'
       });
