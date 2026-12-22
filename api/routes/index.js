@@ -3,6 +3,7 @@ const bodyParser = require('body-parser')
 const produto = require('./produtoRoute')
 const usuario = require('./usuariosRoute')
 const auth = require('./authRoute')
+const role = require('./rolesRoute')
 const autenticado = require('../middleware/autenticado')
 
 module.exports = app => {
@@ -11,6 +12,7 @@ module.exports = app => {
     auth,
     usuario,
     autenticado,
-    produto
+    produto,
+    role
   )
 }
