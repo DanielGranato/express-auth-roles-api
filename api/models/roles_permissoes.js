@@ -16,6 +16,11 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   roles_permissoes.init({
+    id: {
+      type: DataTypes.UUID,
+      primaryKey: true,
+      defaultValue: DataTypes.UUIDV4
+    },
     role_id: DataTypes.UUID,
     permissao_id: DataTypes.UUID
   }, {

@@ -3,8 +3,8 @@ const segurancaService = new SegurancaService()
 
 class SegurancaController {
     static async cadastrarAcl(req, res) {
-        const { roles, permissoes } = req.body
-        const { usuarioId } = req
+        // usuarioId do usuário alvo vem do body (quem executa é um Admin autenticado)
+        const { usuarioId, roles, permissoes } = req.body
 
         try {
             const acl = await segurancaService.cadastrarAcl({ roles, permissoes, usuarioId})
