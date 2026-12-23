@@ -4,7 +4,8 @@ const { hash } = require('bcryptjs')
 
 // Cria roles, permissões e o primeiro usuário Admin.
 // Pode ser executado mais de uma vez: registros já existentes são reaproveitados.
-// Credenciais do admin: ADMIN_EMAIL / ADMIN_SENHA (padrão abaixo; troque a senha após o login).
+// Credenciais do admin: ADMIN_EMAIL / ADMIN_SENHA (veja .env.example). Defina ADMIN_SENHA antes
+// de rodar o seed; sem ela, usa a senha padrão 'admin123', que não deve ser usada fora de desenvolvimento.
 const ROLES = [
   { nome: 'Admin', descricao: 'Acesso total ao sistema' },
   { nome: 'Gerente', descricao: 'Gerencia produtos e consulta usuários' }

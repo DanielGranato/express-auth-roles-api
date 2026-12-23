@@ -1,5 +1,5 @@
 {
-  "name": "seguranca-nodejs",
+  "name": "autenticacao-nodejs",
   "version": "1.0.0",
   "description": "Criar uma api node com autenticação jwt e validações ACL",
   "main": "index.js",
@@ -8,7 +8,7 @@
     "start": "nodemon ./api/index.js"
   },
   "keywords": [],
-  "author": "Raphael Lucas Girao de Lima",
+  "author": "Daniel Granato",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

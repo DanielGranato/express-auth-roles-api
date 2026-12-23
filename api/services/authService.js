@@ -13,7 +13,7 @@ class AuthService {
         })
 
         if (!usuario) {
-            throw new Error('Usuario não cadastrado')
+            throw new Error('Usuario ou senha invalido')
         }
 
         const senhaIguais = await compare(dto.senha, usuario.senha)
